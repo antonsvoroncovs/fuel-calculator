@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111111">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Fuel Calculator">
+  <title>Chief Engineer Fuel Calculator</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <img src="stamp.png" alt="Chief Engineer A. Voroncovs logo" class="logo">
+      <h1>CHIEF ENGINEER<br>FUEL CALCULATOR</h1>
+      <p>Sea Passage Fuel Planning</p>
+      <div id="offlineBadge" class="badge">OFFLINE READY</div>
+    </header>
+
+    <form id="fuelForm" novalidate>
+      <section class="card">
+        <h2>CURRENT ROB</h2>
+        <label>Current ROB VLSFO (MT)
+          <input id="rob_vlsfo" inputmode="decimal" type="number" step="any" min="0" required>
+        </label>
+        <label>Current ROB MGO (MT)
+          <input id="rob_mgo" inputmode="decimal" type="number" step="any" min="0" required>
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>PASSAGE</h2>
+        <label>Distance OUTSIDE ECA (nm)
+          <input id="distance_outside" inputmode="decimal" type="number" step="any" min="0" required>
+        </label>
+        <label>Distance INSIDE ECA (nm)
+          <input id="distance_eca" inputmode="decimal" type="number" step="any" min="0" required>
+        </label>
+        <label>Average speed (knots)
+          <input id="speed" inputmode="decimal" type="number" step="any" min="0.000001" required>
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>OUTSIDE ECA — VLSFO</h2>
+        <label>Main Engine consumption (MT/day)
+          <input id="me_vlsfo" inputmode="decimal" type="number" step="any" min="0" required>
+        </label>
+        <label>Diesel Generators consumption (MT/day)
+          <input id="dg_vlsfo" inputmode="decimal" type="number" step="any" min="0" required>
+        </label>
+        <label>Boiler consumption (MT/day)
+          <input id="boiler_vlsfo" inputmode="decimal" type="number" step="any" min="0" required>
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>INSIDE ECA — MGO</h2>
+        <label>Main Engine consumption (MT/day)
+          <input id="me_mgo" inputmode="decimal" type="number" step="any" min="0" required>
+        </label>
+        <label>Diesel Generators consumption (MT/day)
+          <input id="dg_mgo" inputmode="decimal" type="number" step="any" min="0" required>
+        </label>
+        <label>Boiler consumption (MT/day)
+          <input id="boiler_mgo" inputmode="decimal" type="number" step="any" min="0" required>
+        </label>
+      </section>
+
+      <div class="actions">
+        <button type="submit" class="primary">CALCULATE</button>
+        <button type="button" id="newBtn">NEW CALCULATION</button>
+        <button type="button" id="pdfBtn">EXPORT / PRINT PDF</button>
+      </div>
+    </form>
+
+    <section id="resultCard" class="card result-card hidden">
+      <h2>CALCULATION RESULT</h2>
+      <pre id="result"></pre>
+    </section>
+
+    <footer>
+      <div>Developed by A. Voroncovs</div>
+      <small>Chief Engineer Fuel Calculator — Version 1 Mobile</small>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
